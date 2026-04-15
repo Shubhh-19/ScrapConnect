@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScrapConnect — Live Market</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --bg: #06080d;
+            --bg2: #0c0f18;
+            --card: #0f1320;
+            --border: rgba(255, 255, 255, .07);
+            --green: #00e676;
+            --red: #ff3d57;
+            --gold: #ffd740;
+            --blue: #448aff;
+            --text: #e8ecf5;
+            --muted: #5a6275;
+            --white: #fff;
+            --sidebar-w: 240px
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Syne', sans-serif
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-w);
+            height: 100vh;
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 0
+        }
+
+        .sidebar-logo {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1rem
+        }
+
+        .sidebar-logo .brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            color: var(--gold)
+        }
+
+        .sidebar-logo .brand span {
+            color: var(--green)
+        }
+
+        .sidebar-logo .role-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .62rem;
+            color: var(--muted);
+            letter-spacing: 1px;
+            margin-top: .2rem
+        }
+
+        .nav-section {
+            padding: .4rem 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .6rem;
+            color: var(--muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: .5rem
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .7rem 1.5rem;
+            font-size: .85rem;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all .2s;
+            border-left: 3px solid transparent;
+            text-decoration: none
+        }
+
+        .nav-item:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, .03)
+        }
+
+        .nav-item.active {
+            color: var(--green);
+            background: rgba(0, 230, 118, .06);
+            border-left-color: var(--green)
+        }
+
+        .nav-item .icon {
+            font-size: 1rem;
+            width: 20px;
+            text-align: center
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border)
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: .75rem
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            color: #000;
+            flex-shrink: 0
+        }
+
+        .user-name {
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--text)
+        }
+
+        .user-role {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .62rem;
+            color: var(--muted)
+        }
+
+        .logout-btn {
+            margin-top: .75rem;
+            width: 100%;
+            padding: .5rem;
+            background: rgba(255, 61, 87, .08);
+            border: 1px solid rgba(255, 61, 87, .2);
+            border-radius: 8px;
+            color: var(--red);
+            font-family: 'Syne', sans-serif;
+            font-size: .78rem;
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 61, 87, .15)
+        }
+
+        .main {
+            margin-left: var(--sidebar-w);
+            height: 100vh;
+            overflow-y: auto;
+            position: relative;
+            z-index: 1
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .9rem 2rem;
+            background: rgba(6, 8, 13, .9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .topbar h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 2px
+        }
+
+        .live-badge {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            color: var(--green);
+            letter-spacing: 1px
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: blink 1.4s ease-in-out infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .clock {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            color: var(--muted)
+        }
+
+        .ticker-bar {
+            background: linear-gradient(90deg, #0a1628, #0d1f3c, #0a1628);
+            border-bottom: 1px solid rgba(68, 138, 255, .2);
+            padding: .45rem 0;
+            overflow: hidden;
+            white-space: nowrap
+        }
+
+        .ticker-track {
+            display: inline-block;
+            animation: tick 50s linear infinite
+        }
+
+        .ticker-track .up {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .7rem;
+            padding: 0 2rem;
+            color: var(--green)
+        }
+
+        .ticker-track .dn {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .7rem;
+            padding: 0 2rem;
+            color: var(--red)
+        }
+
+        @keyframes tick {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .page {
+            padding: 1.5rem 2rem 3rem
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            padding-bottom: .6rem;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .section-header h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px
+        }
+
+        .api-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            background: rgba(0, 230, 118, .1);
+            border: 1px solid rgba(0, 230, 118, .2);
+            border-radius: 6px;
+            padding: .2rem .5rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .6rem;
+            color: var(--green)
+        }
+
+        /* POST LISTING */
+        .post-form {
+            background: var(--card);
+            border: 1px solid rgba(0, 230, 118, .2);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 2rem
+        }
+
+        .post-form h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            color: var(--green)
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: .8rem;
+            margin-bottom: .8rem
+        }
+
+        .form-grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .8rem;
+            margin-bottom: .8rem
+        }
+
+        .fld label {
+            display: block;
+            font-size: .7rem;
+            color: var(--muted);
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            margin-bottom: .35rem;
+            font-family: 'IBM Plex Mono', monospace
+        }
+
+        .fld input,
+        .fld select,
+        .fld textarea {
+            width: 100%;
+            padding: .65rem .85rem;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: .85rem;
+            outline: none;
+            transition: border-color .2s;
+            -webkit-appearance: none
+        }
+
+        .fld input:focus,
+        .fld select:focus,
+        .fld textarea:focus {
+            border-color: var(--green)
+        }
+
+        .fld textarea {
+            resize: vertical;
+            min-height: 70px
+        }
+
+        .fld select option {
+            background: #0f1320
+        }
+
+        .post-btn {
+            padding: .65rem 2rem;
+            background: linear-gradient(135deg, #00c853, #00e676);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-family: 'Syne', sans-serif;
+            font-size: .88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+            letter-spacing: .5px
+        }
+
+        .post-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 230, 118, .3)
+        }
+
+        /* LISTINGS GRID */
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem
+        }
+
+        .listing-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.2rem;
+            transition: border-color .2s, transform .2s
+        }
+
+        .listing-card:hover {
+            border-color: rgba(0, 230, 118, .25);
+            transform: translateY(-2px)
+        }
+
+        .lc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: .8rem
+        }
+
+        .lc-name {
+            font-size: .95rem;
+            font-weight: 600;
+            color: var(--white)
+        }
+
+        .lc-company {
+            font-size: .72rem;
+            color: var(--muted);
+            margin-top: .2rem
+        }
+
+        .lc-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            color: var(--gold);
+            text-align: right
+        }
+
+        .lc-unit {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .6rem;
+            color: var(--muted);
+            text-align: right
+        }
+
+        .lc-body {
+            font-size: .8rem;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: .8rem
+        }
+
+        .lc-meta {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap
+        }
+
+        .lc-tag {
+            padding: .2rem .6rem;
+            border-radius: 20px;
+            font-size: .68rem;
+            font-family: 'IBM Plex Mono', monospace
+        }
+
+        .tag-sell {
+            background: rgba(0, 230, 118, .1);
+            border: 1px solid rgba(0, 230, 118, .2);
+            color: var(--green)
+        }
+
+        .tag-buy {
+            background: rgba(68, 138, 255, .1);
+            border: 1px solid rgba(68, 138, 255, .2);
+            color: var(--blue)
+        }
+
+        .tag-export {
+            background: rgba(255, 215, 64, .1);
+            border: 1px solid rgba(255, 215, 64, .2);
+            color: var(--gold)
+        }
+
+        .lc-footer {
+            margin-top: .8rem;
+            padding-top: .8rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .lc-poster {
+            font-size: .72rem;
+            color: var(--muted)
+        }
+
+        .lc-poster strong {
+            color: var(--text)
+        }
+
+        .contact-btn {
+            padding: .35rem .8rem;
+            background: rgba(0, 230, 118, .1);
+            border: 1px solid rgba(0, 230, 118, .2);
+            border-radius: 8px;
+            color: var(--green);
+            font-size: .72rem;
+            cursor: pointer;
+            font-family: 'Syne', sans-serif;
+            transition: all .2s
+        }
+
+        .contact-btn:hover {
+            background: rgba(0, 230, 118, .2)
+        }
+
+        .empty-state {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 3rem;
+            color: var(--muted);
+            font-size: .88rem
+        }
+
+        .success-toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #00e676;
+            color: #000;
+            padding: .8rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: .88rem;
+            z-index: 999;
+            animation: slideUp .3s ease;
+            display: none
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1
+            }
+        }
+
+        .filter-row {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap
+        }
+
+        .tab {
+            padding: .4rem .9rem;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: .75rem;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all .2s;
+            font-family: 'Syne', sans-serif
+        }
+
+        .tab.active,
+        .tab:hover {
+            background: rgba(0, 230, 118, .1);
+            border-color: rgba(0, 230, 118, .3);
+            color: var(--green)
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="brand">Scrap<span>Connect</span></div>
+            <div class="role-tag" id="sidebarRole">Loading...</div>
+        </div>
+        <span class="nav-section">Main</span>
+        <a class="nav-item" href="/dashboard"><span class="icon">📊</span>Dashboard</a>
+        <a class="nav-item active" href="/overview"><span class="icon">🏪</span>Market</a>
+        <a class="nav-item" href="/scrap-connect"><span class="icon">🔗</span>ScrapConnect</a>
+        <span class="nav-section">Account</span>
+        <a class="nav-item" href="#"><span class="icon">👤</span>My Profile</a>
+        <a class="nav-item" href="#"><span class="icon">📦</span>My Listings</a>
+        <a class="nav-item" href="#"><span class="icon">💬</span>Messages</a>
+        <div class="sidebar-bottom">
+            <div class="user-pill">
+                <div class="user-avatar" id="sidebarAvatar">?</div>
+                <div>
+                    <div class="user-name" id="sidebarName">Loading...</div>
+                    <div class="user-role" id="sidebarRoleSub">—</div>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div>
+                <h1>Live Market</h1>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem">
+                <div class="live-badge">
+                    <div class="live-dot"></div>LIVE
+                </div>
+                <div class="clock" id="clock">00:00:00 IST</div>
+            </div>
+        </div>
+        <div class="ticker-bar">
+            <div class="ticker-track" id="ticker">Loading...</div>
+        </div>
+
+        <div class="page">
+
+            <!-- POST A LISTING -->
+            <div class="post-form">
+                <h3>📋 Post a New Listing</h3>
+                <div class="form-grid">
+                    <div class="fld">
+                        <label>Material Name *</label>
+                        <input type="text" id="listName" placeholder="e.g. HMS Steel Scrap" />
+                    </div>
+                    <div class="fld">
+                        <label>Category *</label>
+                        <select id="listCat">
+                            <option value="metal">Metal</option>
+                            <option value="plastic">Plastic</option>
+                            <option value="paper">Paper</option>
+                            <option value="ewaste">E-Waste</option>
+                            <option value="rubber">Rubber</option>
+                            <option value="construction">Construction</option>
+                        </select>
+                    </div>
+                    <div class="fld">
+                        <label>Grade / Quality</label>
+                        <input type="text" id="listGrade" placeholder="e.g. HMS 1&2, Clean" />
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="fld">
+                        <label>Your Price (₹) *</label>
+                        <input type="number" id="listPrice" placeholder="e.g. 32000" />
+                    </div>
+                    <div class="fld">
+                        <label>Unit</label>
+                        <select id="listUnit">
+                            <option>per MT</option>
+                            <option>per KG</option>
+                            <option>per Piece</option>
+                            <option>per Lot</option>
+                        </select>
+                    </div>
+                    <div class="fld">
+                        <label>Listing Type *</label>
+                        <select id="listType">
+                            <option value="sell">Selling</option>
+                            <option value="buy">Buying</option>
+                            <option value="export">Export Ready</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid2">
+                    <div class="fld">
+                        <label>Quantity Available</label>
+                        <input type="text" id="listQty" placeholder="e.g. 50 MT, 500 KG" />
+                    </div>
+                    <div class="fld">
+                        <label>Location</label>
+                        <input type="text" id="listLocation" placeholder="City, State" />
+                    </div>
+                </div>
+                <div class="fld" style="margin-bottom:.8rem">
+                    <label>Description</label>
+                    <textarea id="listDesc"
+                        placeholder="Add details about quality, pickup terms, certifications..."></textarea>
+                </div>
+                <button class="post-btn" onclick="postListing()">+ Post Listing</button>
+            </div>
+
+            <!-- ALL LISTINGS -->
+            <div class="section-header">
+                <div>
+                    <h2>Market Listings</h2>
+                    <div style="margin-top:.3rem;display:flex;gap:.5rem;align-items:center">
+                        <span class="api-badge">🏪 LIVE BOARD</span>
+                        <span style="font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--muted)"
+                            id="listCount">0 listings</span>
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <button class="tab active" onclick="filterListings('all',this)">All</button>
+                    <button class="tab" onclick="filterListings('sell',this)">Selling</button>
+                    <button class="tab" onclick="filterListings('buy',this)">Buying</button>
+                    <button class="tab" onclick="filterListings('export',this)">Export</button>
+                </div>
+            </div>
+            <div class="listings-grid" id="listingsGrid">
+                <div class="empty-state">No listings yet. Be the first to post! 👆</div>
+            </div>
+        </div>
+    </main>
+
+    <div class="success-toast" id="toast">✅ Listing posted successfully!</div>
+
+    <script>
+        // ─── AUTH ─────────────────────────────────────────────
+        const session = JSON.parse(localStorage.getItem('sc_session') || 'null');
+        const users = JSON.parse(localStorage.getItem('sc_users') || '[]');
+        let currentUser = null;
+
+        if (!session || !session.userId) { window.location.href = '/'; }
+        else {
+            currentUser = users.find(u => u.id === session.userId);
+            if (!currentUser) window.location.href = '/';
+            else {
+                document.getElementById('sidebarAvatar').textContent = currentUser.avatar || currentUser.firstName[0];
+                document.getElementById('sidebarName').textContent = currentUser.firstName + ' ' + currentUser.lastName;
+                document.getElementById('sidebarRoleSub').textContent = currentUser.role;
+                document.getElementById('sidebarRole').textContent = currentUser.role.toUpperCase();
+                document.getElementById('listLocation').value = currentUser.city || '';
+            }
+        }
+
+        function logout() { localStorage.removeItem('sc_session'); window.location.href = '/'; }
+
+        // ─── CLOCK ────────────────────────────────────────────
+        function updateClock() {
+            document.getElementById('clock').textContent =
+                new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST';
+        }
+        setInterval(updateClock, 1000); updateClock();
+
+        // ─── LISTINGS ─────────────────────────────────────────
+        let filterType = 'all';
+
+        function getListings() { return JSON.parse(localStorage.getItem('sc_listings') || '[]'); }
+        function saveListings(arr) { localStorage.setItem('sc_listings', JSON.stringify(arr)); }
+
+        function postListing() {
+            const name = document.getElementById('listName').value.trim();
+            const cat = document.getElementById('listCat').value;
+            const grade = document.getElementById('listGrade').value.trim();
+            const price = document.getElementById('listPrice').value.trim();
+            const unit = document.getElementById('listUnit').value;
+            const type = document.getElementById('listType').value;
+            const qty = document.getElementById('listQty').value.trim();
+            const loc = document.getElementById('listLocation').value.trim() || currentUser.city;
+            const desc = document.getElementById('listDesc').value.trim();
+
+            if (!name) return alert('Please enter material name.');
+            if (!price || isNaN(price)) return alert('Please enter a valid price.');
+
+            const listing = {
+                id: 'lst_' + Date.now(),
+                name, cat, grade, price: parseInt(price), unit, type, qty, location: loc, desc,
+                postedBy: currentUser.id,
+                posterName: currentUser.fullName,
+                posterBusiness: currentUser.business,
+                posterRole: currentUser.role,
+                postedAt: new Date().toISOString()
+            };
+
+            const all = getListings();
+            all.unshift(listing);
+            saveListings(all);
+
+            // Clear form
+            ['listName', 'listGrade', 'listPrice', 'listQty', 'listDesc'].forEach(id => document.getElementById(id).value = '');
+
+            showToast();
+            renderListings();
+        }
+
+        function showToast() {
+            const t = document.getElementById('toast');
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 2500);
+        }
+
+        function filterListings(type, btn) {
+            filterType = type;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            renderListings();
+        }
+
+        const typeLabel = { sell: 'SELLING', buy: 'BUYING', export: 'EXPORT' };
+        const typeClass = { sell: 'tag-sell', buy: 'tag-buy', export: 'tag-export' };
+        const catIcon = { metal: '⚙️', plastic: '🧴', paper: '📰', ewaste: '💻', rubber: '🔧', construction: '🏗️' };
+
+        function renderListings() {
+            const all = getListings();
+            const filtered = filterType === 'all' ? all : all.filter(l => l.type === filterType);
+            const grid = document.getElementById('listingsGrid');
+            document.getElementById('listCount').textContent = filtered.length + ' listing' + (filtered.length !== 1 ? 's' : '');
+
+            if (!filtered.length) {
+                grid.innerHTML = '<div class="empty-state">No ' + filterType + ' listings yet. Post one above! 👆</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(l => `
+    <div class="listing-card">
+      <div class="lc-top">
+        <div>
+          <div class="lc-name">${catIcon[l.cat] || '📦'} ${l.name}</div>
+          <div class="lc-company">${l.posterBusiness || l.posterRole} · ${l.location || '—'}</div>
+        </div>
+        <div>
+          <div class="lc-price">₹${parseInt(l.price).toLocaleString('en-IN')}</div>
+          <div class="lc-unit">${l.unit}</div>
+        </div>
+      </div>
+      ${l.desc ? `<div class="lc-body">${l.desc}</div>` : ''}
+      <div class="lc-meta">
+        <span class="lc-tag ${typeClass[l.type]}">${typeLabel[l.type]}</span>
+        ${l.grade ? `<span class="lc-tag" style="background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted)">${l.grade}</span>` : ''}
+        ${l.qty ? `<span class="lc-tag" style="background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted)">Qty: ${l.qty}</span>` : ''}
+      </div>
+      <div class="lc-footer">
+        <div class="lc-poster">By <strong>${l.posterName}</strong> · ${new Date(l.postedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</div>
+        <button class="contact-btn" onclick="alert('Contact: ${l.posterName}\\nBusiness: ${l.posterBusiness}\\nRole: ${l.posterRole}')">Contact →</button>
+      </div>
+    </div>
+  `).join('');
+        }
+
+        // ─── TICKER (simple static for overview) ──────────────
+        async function buildTicker() {
+            try {
+                const r = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+                const d = await r.json();
+                const rate = d.rates?.INR || 83.5;
+                const pairs = [
+                    { name: 'Copper', usd: 9200, unit: 'MT' }, { name: 'Aluminium', usd: 2450, unit: 'MT' },
+                    { name: 'Lead', usd: 2100, unit: 'MT' }, { name: 'Zinc', usd: 2900, unit: 'MT' }
+                ];
+                const items = pairs.map(p => {
+                    const inr = Math.round(p.usd * rate * 0.68);
+                    const ch = parseFloat(((Math.random() - .48) * 3).toFixed(1));
+                    return `<span class="${ch < 0 ? 'dn' : 'up'}">⚙️ ${p.name}: ₹${inr.toLocaleString('en-IN')}/${p.unit} (${ch > 0 ? '+' : ''}${ch}%)</span>`;
+                }).join('');
+                const t = document.getElementById('ticker');
+                t.innerHTML = items + items;
+            } catch (e) { }
+        }
+
+        buildTicker();
+        renderListings();
+    </script>
+</body>
+
+</html>

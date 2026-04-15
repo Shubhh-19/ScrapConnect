@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScrapConnect — Sign In</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --dark: #0f1f14;
+            --forest: #1a4731;
+            --green: #2e7d52;
+            --mid: #4caf50;
+            --lime: #8bc34a;
+            --gold: #f9a825;
+            --cream: #f5f0e8;
+            --smoke: #d4cfc6;
+            --text: #1a2e1a;
+            --muted: #5d7a61;
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--dark);
+            overflow: hidden
+        }
+
+        .bg {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 70% 50%, #1a4731 0%, transparent 65%), radial-gradient(ellipse 50% 80% at 10% 80%, #0d2e1e 0%, transparent 70%), #0f1f14;
+            overflow: hidden
+        }
+
+        .hex-grid {
+            position: absolute;
+            inset: 0;
+            opacity: .07
+        }
+
+        .hex-grid svg {
+            width: 100%;
+            height: 100%
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid var(--green);
+            animation: expand 8s ease-out infinite;
+            opacity: 0
+        }
+
+        .ring:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 20%;
+            right: 15%;
+            animation-delay: 0s
+        }
+
+        .ring:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            top: 10%;
+            right: 5%;
+            animation-delay: 2s
+        }
+
+        .ring:nth-child(3) {
+            width: 700px;
+            height: 700px;
+            top: 0%;
+            right: -5%;
+            animation-delay: 4s
+        }
+
+        .ring:nth-child(4) {
+            width: 200px;
+            height: 200px;
+            bottom: 20%;
+            left: 5%;
+            animation-delay: 1s
+        }
+
+        @keyframes expand {
+            0% {
+                opacity: 0;
+                transform: scale(.6)
+            }
+
+            20% {
+                opacity: .6
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.3)
+            }
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--mid);
+            animation: float-up 12s linear infinite;
+            opacity: 0
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0
+            }
+
+            10% {
+                opacity: .6
+            }
+
+            90% {
+                opacity: .3
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0
+            }
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 500px;
+            height: 100vh
+        }
+
+        .left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 5rem;
+            animation: slide-in-left .9s cubic-bezier(.16, 1, .3, 1) both
+        }
+
+        @keyframes slide-in-left {
+            from {
+                opacity: 0;
+                transform: translateX(-40px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        .logo-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 3rem
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--mid);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin-slow 12s linear infinite
+        }
+
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg)
+            }
+
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .logo-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: white
+        }
+
+        .logo-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: white;
+            letter-spacing: 3px
+        }
+
+        .hero-label {
+            font-family: 'DM Mono', monospace;
+            font-size: .7rem;
+            letter-spacing: 4px;
+            color: var(--mid);
+            text-transform: uppercase;
+            margin-bottom: 1.2rem
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3.5rem, 6vw, 5.5rem);
+            line-height: .95;
+            color: var(--cream);
+            margin-bottom: 1.5rem
+        }
+
+        .hero-title .accent {
+            color: var(--gold)
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--muted);
+            max-width: 420px;
+            margin-bottom: 3rem
+        }
+
+        .stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-bottom: 2rem
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            gap: .2rem
+        }
+
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            color: var(--cream);
+            letter-spacing: 1px
+        }
+
+        .stat-label {
+            font-size: .72rem;
+            color: var(--muted);
+            letter-spacing: .5px;
+            text-transform: uppercase
+        }
+
+        .slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem
+        }
+
+        .slot-badge {
+            padding: .35rem .85rem;
+            background: rgba(46, 125, 82, .15);
+            border: 1px solid rgba(76, 175, 80, .2);
+            border-radius: 20px;
+            font-size: .75rem;
+            color: var(--mid);
+            letter-spacing: .3px
+        }
+
+        .right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, .25);
+            backdrop-filter: blur(8px);
+            overflow-y: auto
+        }
+
+        .card {
+            background: rgba(15, 31, 20, .85);
+            border: 1px solid rgba(76, 175, 80, .15);
+            border-radius: 20px;
+            padding: 2.2rem;
+            width: 100%;
+            max-width: 440px;
+            backdrop-filter: blur(20px)
+        }
+
+        .card-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.9rem;
+            color: var(--cream);
+            letter-spacing: 2px;
+            margin-bottom: .3rem
+        }
+
+        .card-sub {
+            font-size: .85rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: .5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, .04);
+            border-radius: 10px;
+            padding: 4px
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: .6rem;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            color: var(--muted);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .tab-btn.active {
+            background: var(--green);
+            color: white
+        }
+
+        /* ROLE */
+        .role-label {
+            font-size: .75rem;
+            color: var(--muted);
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            margin-bottom: .6rem
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .5rem;
+            margin-bottom: 1.3rem
+        }
+
+        .role-btn {
+            padding: .6rem .8rem;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(76, 175, 80, .15);
+            border-radius: 10px;
+            color: rgba(245, 240, 232, .6);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .8rem;
+            cursor: pointer;
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            text-align: left
+        }
+
+        .role-btn .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, .3);
+            flex-shrink: 0;
+            transition: all .2s
+        }
+
+        .role-btn.active {
+            background: rgba(76, 175, 80, .12);
+            border-color: var(--mid);
+            color: var(--cream)
+        }
+
+        .role-btn.active .dot {
+            background: var(--mid);
+            box-shadow: 0 0 6px var(--mid)
+        }
+
+        /* FIELDS */
+        .field {
+            margin-bottom: 1rem
+        }
+
+        .field label {
+            display: block;
+            font-size: .75rem;
+            color: var(--muted);
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            margin-bottom: .45rem
+        }
+
+        .field-wrap {
+            position: relative
+        }
+
+        .field-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: .75rem .75rem .75rem 2.5rem;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(76, 175, 80, .15);
+            border-radius: 10px;
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .88rem;
+            outline: none;
+            transition: border-color .2s;
+            -webkit-appearance: none
+        }
+
+        .field input::placeholder {
+            color: rgba(93, 122, 97, .6)
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--mid);
+            background: rgba(76, 175, 80, .06)
+        }
+
+        .field input.error {
+            border-color: #ff5252
+        }
+
+        .field-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            gap: 1rem
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: .78rem;
+            color: var(--muted);
+            cursor: pointer
+        }
+
+        .remember input {
+            width: 14px;
+            height: 14px;
+            accent-color: var(--mid);
+            cursor: pointer
+        }
+
+        .forgot {
+            font-size: .78rem;
+            color: var(--mid);
+            text-decoration: none;
+            white-space: nowrap
+        }
+
+        .forgot:hover {
+            text-decoration: underline
+        }
+
+        /* GRID FOR 2 FIELDS */
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .8rem
+        }
+
+        /* BUTTON */
+        .btn-login {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--green), var(--mid));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .25s;
+            margin-bottom: 1rem;
+            letter-spacing: .5px
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, .35)
+        }
+
+        .btn-login:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none
+        }
+
+        .shimmer {
+            position: absolute;
+            top: 0;
+            left: -60%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .15), transparent);
+            transition: left .4s;
+            pointer-events: none
+        }
+
+        .btn-login:hover .shimmer {
+            left: 140%
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem
+        }
+
+        .divider span {
+            flex: 1;
+            height: 1px;
+            background: rgba(76, 175, 80, .15)
+        }
+
+        .divider p {
+            font-size: .72rem;
+            color: var(--muted);
+            white-space: nowrap
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 13px;
+            background: transparent;
+            border: 1px solid rgba(76, 175, 80, .3);
+            border-radius: 12px;
+            color: var(--mid);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .25s;
+            letter-spacing: .5px
+        }
+
+        .btn-register:hover {
+            border-color: var(--mid);
+            background: rgba(76, 175, 80, .08);
+            transform: translateY(-1px)
+        }
+
+        .card-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: .72rem;
+            color: rgba(93, 122, 97, .7);
+            letter-spacing: .5px
+        }
+
+        .card-footer span {
+            color: var(--mid)
+        }
+
+        .err-msg {
+            color: #ff5252;
+            font-size: .78rem;
+            margin-bottom: .8rem;
+            padding: .5rem .8rem;
+            background: rgba(255, 82, 82, .1);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 82, 82, .2);
+            display: none
+        }
+
+        .err-msg.show {
+            display: block
+        }
+
+        .success-msg {
+            color: #69f0ae;
+            font-size: .78rem;
+            margin-bottom: .8rem;
+            padding: .5rem .8rem;
+            background: rgba(105, 240, 174, .1);
+            border-radius: 8px;
+            border: 1px solid rgba(105, 240, 174, .2);
+            display: none
+        }
+
+        .success-msg.show {
+            display: block
+        }
+
+        /* PANEL TOGGLE */
+        #loginPanel,
+        #registerPanel {
+            display: none
+        }
+
+        #loginPanel.active,
+        #registerPanel.active {
+            display: block
+        }
+
+        @media(max-width:768px) {
+            .page {
+                grid-template-columns: 1fr
+            }
+
+            .left {
+                display: none
+            }
+
+            .right {
+                padding: 1rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg">
+        <div class="hex-grid">
+            <svg xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="hex" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
+                        <polygon points="30,2 58,17 58,47 30,62 2,47 2,17" fill="none" stroke="#4caf50"
+                            stroke-width=".8" />
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#hex)" />
+            </svg>
+        </div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="particle" style="left:8%;animation-delay:0s;animation-duration:14s"></div>
+        <div class="particle" style="left:22%;animation-delay:3s;animation-duration:10s"></div>
+        <div class="particle" style="left:35%;animation-delay:6s;animation-duration:16s"></div>
+        <div class="particle" style="left:55%;animation-delay:1.5s;animation-duration:12s"></div>
+        <div class="particle" style="left:70%;animation-delay:4.5s;animation-duration:9s"></div>
+        <div class="particle" style="left:85%;animation-delay:2s;animation-duration:13s"></div>
+        <div class="particle" style="left:15%;animation-delay:7s;animation-duration:11s;background:#f9a825"></div>
+        <div class="particle" style="left:62%;animation-delay:8s;animation-duration:15s;background:#8bc34a"></div>
+    </div>
+
+    <div class="page">
+        <div class="left">
+            <div class="logo-row">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2L8.5 8H4l3.5 6.06L4 20h5l3-5.2 3 5.2h5l-3.5-5.94L20 8h-4.5L12 2zm0 3.5l2.19 3.5H9.81L12 5.5zM6.27 9.5h2.96l-1.48 2.55L6.27 9.5zm9.5 0h2.96l-1.48 2.55L15.77 9.5zM8.73 14.5H6.5l1.11-1.93 1.12 1.93zm6.54 0l1.12-1.93 1.11 1.93h-2.23z" />
+                    </svg>
+                </div>
+                <span class="logo-name">ScrapConnect</span>
+            </div>
+            <p class="hero-label">India's Recycling Marketplace</p>
+            <h1 class="hero-title">Trade Scrap.<br><span class="accent">Build</span><br>Tomorrow.</h1>
+            <p class="hero-desc">The unified platform connecting scrap sellers, processing companies, dealers, and
+                verified transporters across India and beyond.</p>
+            <div class="stats">
+                <div class="stat"><span class="stat-num">6+</span><span class="stat-label">Material Types</span></div>
+                <div class="stat"><span class="stat-num">4</span><span class="stat-label">User Roles</span></div>
+                <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Live Pricing</span></div>
+            </div>
+            <div class="slots">
+                <span class="slot-badge">🔩 Scrap Sellers</span>
+                <span class="slot-badge">🏭 Companies</span>
+                <span class="slot-badge">🏗️ Dealers</span>
+                <span class="slot-badge">🚛 Transporters</span>
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="card">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab('login')">Sign In</button>
+                    <button class="tab-btn" onclick="showTab('register')">Create Account</button>
+                </div>
+
+                <!-- LOGIN PANEL -->
+                <div id="loginPanel" class="active">
+                    <h2 class="card-title">Welcome Back</h2>
+                    <p class="card-sub">Sign in to your ScrapConnect account</p>
+                    <p class="role-label">I am a</p>
+                    <div class="role-grid" id="loginRoles">
+                        <button class="role-btn active" onclick="selectRole(this,'login')"><span
+                                class="dot"></span>Scrap Seller</button>
+                        <button class="role-btn" onclick="selectRole(this,'login')"><span
+                                class="dot"></span>Company</button>
+                        <button class="role-btn" onclick="selectRole(this,'login')"><span
+                                class="dot"></span>Dealer</button>
+                        <button class="role-btn" onclick="selectRole(this,'login')"><span
+                                class="dot"></span>Transporter</button>
+                    </div>
+                    <div class="err-msg" id="loginErr"></div>
+                    <div class="success-msg" id="loginSuccess"></div>
+                    <div class="field">
+                        <label>Mobile / Email</label>
+                        <div class="field-wrap">
+                            <svg class="field-icon" width="18" height="18" fill="none" stroke="#4caf50" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.63 19.79 19.79 0 01.01 5.07 2 2 0 012 2.88h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 10.9a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2.02z" />
+                            </svg>
+                            <input type="text" id="loginId" placeholder="+91 00000 00000 or email@example.com" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Password</label>
+                        <div class="field-wrap">
+                            <svg class="field-icon" width="18" height="18" fill="none" stroke="#4caf50" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0110 0v4" />
+                            </svg>
+                            <input type="password" id="loginPass" placeholder="Enter your password" />
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <label class="remember"><input type="checkbox" id="rememberMe" /> Keep me signed in</label>
+                        <a href="#" class="forgot">Forgot password?</a>
+                    </div>
+                    <button class="btn-login" id="loginBtn" onclick="handleLogin()">
+                        <span class="shimmer"></span>Sign In
+                    </button>
+                    <div class="divider"><span></span>
+                        <p>New to ScrapConnect?</p><span></span>
+                    </div>
+                    <button class="btn-register" onclick="showTab('register')">Create a Free Account →</button>
+                    <p class="card-footer">Verified & secure · <span>SSL Encrypted</span> · All roles supported</p>
+                </div>
+
+                <!-- REGISTER PANEL -->
+                <div id="registerPanel">
+                    <h2 class="card-title">Join ScrapConnect</h2>
+                    <p class="card-sub">Create your free account</p>
+                    <p class="role-label">I am registering as</p>
+                    <div class="role-grid" id="regRoles">
+                        <button class="role-btn active" onclick="selectRole(this,'reg')"><span class="dot"></span>Scrap
+                            Seller</button>
+                        <button class="role-btn" onclick="selectRole(this,'reg')"><span
+                                class="dot"></span>Company</button>
+                        <button class="role-btn" onclick="selectRole(this,'reg')"><span
+                                class="dot"></span>Dealer</button>
+                        <button class="role-btn" onclick="selectRole(this,'reg')"><span
+                                class="dot"></span>Transporter</button>
+                    </div>
+                    <div class="err-msg" id="regErr"></div>
+                    <div class="success-msg" id="regSuccess"></div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label>First Name</label>
+                            <div class="field-wrap">
+                                <svg class="field-icon" width="18" height="18" fill="none" stroke="#4caf50"
+                                    stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                                <input type="text" id="regFirstName" placeholder="Rahul" />
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Last Name</label>
+                            <div class="field-wrap">
+                                <svg class="field-icon" width="18" height="18" fill="none" stroke="#4caf50"
+                                    stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                                <input type="text" id="regLastName" placeholder="Sharma" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Business / Company Name</label>
+                        <div class="field-wrap">
+                            <svg class="field-icon" width="18" height="18" fill="none" stroke="#4caf50" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                                <polyline points="9 22 9 12 15 12 15 22" />
+                            </svg>
+                            <input type="text" id="regBusiness" placeholder="Sharma Scrap Traders Pvt Ltd" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Mobile Number</label>
+                        <div class="field-wrap">
+                            <svg class="field-icon" width="18" height="18" fill="none" stroke="#4caf50" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.63 19.79 19.79 0 01.01 5.07 2 2 0 012 2.88h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 10.9a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2.02z" />
+                            </svg>
+                            <input type="text" id="regPhone" placeholder="+91 98765 43210" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Email Address</label>
+                        <div class="field-wrap">
+                            <svg class="field-icon" width="18" height="18" fill="none" stroke="#4caf50" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                            <input type="email" id="regEmail" placeholder="rahul@company.com" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>City / Location</label>
+                        <div class="field-wrap">
+                            <svg class="field-icon" width="18" height="18" fill="none" stroke="#4caf50" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            <input type="text" id="regCity" placeholder="Mumbai, Maharashtra" />
+                        </div>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label>Password</label>
+                            <div class="field-wrap">
+                                <svg class="field-icon" width="18" height="18" fill="none" stroke="#4caf50"
+                                    stroke-width="2" viewBox="0 0 24 24">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                    <path d="M7 11V7a5 5 0 0110 0v4" />
+                                </svg>
+                                <input type="password" id="regPass" placeholder="Min 6 characters" />
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Confirm Password</label>
+                            <div class="field-wrap">
+                                <svg class="field-icon" width="18" height="18" fill="none" stroke="#4caf50"
+                                    stroke-width="2" viewBox="0 0 24 24">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                    <path d="M7 11V7a5 5 0 0110 0v4" />
+                                </svg>
+                                <input type="password" id="regConfirm" placeholder="Repeat password" />
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-login" id="regBtn" onclick="handleRegister()">
+                        <span class="shimmer"></span>Create Account →
+                    </button>
+                    <div class="divider"><span></span>
+                        <p>Already have an account?</p><span></span>
+                    </div>
+                    <button class="btn-register" onclick="showTab('login')">← Sign In Instead</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ─── STATE ───────────────────────────────────────────
+        let currentLoginRole = 'Scrap Seller';
+        let currentRegRole = 'Scrap Seller';
+
+        // ─── TAB SWITCHING ───────────────────────────────────
+        function showTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'register' && i === 1)));
+            document.getElementById('loginPanel').classList.toggle('active', tab === 'login');
+            document.getElementById('registerPanel').classList.toggle('active', tab === 'register');
+        }
+
+        // ─── ROLE SELECT ─────────────────────────────────────
+        function selectRole(btn, panel) {
+            const container = panel === 'login' ? document.getElementById('loginRoles') : document.getElementById('regRoles');
+            container.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (panel === 'login') currentLoginRole = btn.textContent.trim();
+            else currentRegRole = btn.textContent.trim();
+        }
+
+        // ─── VALIDATION HELPERS ──────────────────────────────
+        function showErr(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg; el.className = 'err-msg show';
+        }
+        function showOk(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg; el.className = 'success-msg show';
+        }
+        function hideMsg(id) { document.getElementById(id).className = 'err-msg'; }
+
+        function validPhone(v) { return /^(\+91[\s-]?)?[6-9]\d{9}$/.test(v.replace(/\s/g, '')); }
+        function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+        // ─── REGISTER ────────────────────────────────────────
+        function handleRegister() {
+            hideMsg('regErr'); hideMsg('regSuccess');
+            const first = document.getElementById('regFirstName').value.trim();
+            const last = document.getElementById('regLastName').value.trim();
+            const business = document.getElementById('regBusiness').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const city = document.getElementById('regCity').value.trim();
+            const pass = document.getElementById('regPass').value;
+            const confirm = document.getElementById('regConfirm').value;
+
+            if (!first || !last) return showErr('regErr', 'Please enter your full name.');
+            if (!business) return showErr('regErr', 'Please enter your business/company name.');
+            if (!phone && !email) return showErr('regErr', 'Please enter your mobile number or email.');
+            if (phone && !validPhone(phone)) return showErr('regErr', 'Enter a valid Indian mobile number.');
+            if (email && !validEmail(email)) return showErr('regErr', 'Enter a valid email address.');
+            if (!city) return showErr('regErr', 'Please enter your city/location.');
+            if (pass.length < 6) return showErr('regErr', 'Password must be at least 6 characters.');
+            if (pass !== confirm) return showErr('regErr', 'Passwords do not match.');
+
+            // Check duplicate
+            const users = JSON.parse(localStorage.getItem('sc_users') || '[]');
+            const dup = users.find(u => u.phone === phone || (email && u.email === email));
+            if (dup) return showErr('regErr', 'An account with this mobile/email already exists. Please sign in.');
+
+            const user = {
+                id: 'user_' + Date.now(),
+                firstName: first, lastName: last,
+                fullName: first + ' ' + last,
+                business, phone, email, city,
+                role: currentRegRole,
+                password: btoa(pass), // simple obfuscation
+                joinedAt: new Date().toISOString(),
+                avatar: first[0].toUpperCase() + (last[0] || '').toUpperCase()
+            };
+            users.push(user);
+            localStorage.setItem('sc_users', JSON.stringify(users));
+
+            const btn = document.getElementById('regBtn');
+            btn.textContent = '✓ Account Created!'; btn.disabled = true;
+            showOk('regSuccess', 'Account created successfully! Signing you in...');
+
+            // Auto login
+            localStorage.setItem('sc_session', JSON.stringify({ userId: user.id, role: user.role, remember: true }));
+            setTimeout(() => { window.location.href = '/dashboard'; }, 1500);
+        }
+
+        // ─── LOGIN ────────────────────────────────────────────
+        function handleLogin() {
+            hideMsg('loginErr'); hideMsg('loginSuccess');
+            const id = document.getElementById('loginId').value.trim();
+            const pass = document.getElementById('loginPass').value;
+            const remember = document.getElementById('rememberMe').checked;
+
+            if (!id) return showErr('loginErr', 'Please enter your mobile number or email.');
+            if (!pass) return showErr('loginErr', 'Please enter your password.');
+
+            const users = JSON.parse(localStorage.getItem('sc_users') || '[]');
+            const user = users.find(u => (u.phone === id || u.email === id || u.phone === id.replace(/\s/g, '')));
+
+            if (!user) return showErr('loginErr', 'No account found. Please register first.');
+            if (user.password !== btoa(pass)) return showErr('loginErr', 'Incorrect password. Please try again.');
+
+            const btn = document.getElementById('loginBtn');
+            btn.innerHTML = '<span class="shimmer"></span>✓ Welcome, ' + user.firstName + '!';
+            btn.disabled = true;
+            showOk('loginSuccess', 'Signed in successfully! Redirecting...');
+
+            localStorage.setItem('sc_session', JSON.stringify({ userId: user.id, role: user.role, remember }));
+            setTimeout(() => { window.location.href = '/dashboard'; }, 1200);
+        }
+
+        // ─── AUTO REDIRECT IF LOGGED IN ──────────────────────
+        (function () {
+            const s = localStorage.getItem('sc_session');
+            if (s) { try { const sess = JSON.parse(s); if (sess.userId) window.location.href = '/dashboard'; } catch (e) { } }
+        })();
+
+        // Enter key support
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                if (document.getElementById('loginPanel').classList.contains('active')) handleLogin();
+                else handleRegister();
+            }
+        });
+    </script>
+</body>
+
+</html>
