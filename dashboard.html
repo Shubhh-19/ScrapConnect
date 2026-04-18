@@ -73,7 +73,7 @@
         .nav-item { display: flex; align-items: center; gap: .75rem; padding: .7rem 1.5rem; font-size: .85rem; color: var(--muted); cursor: pointer; transition: all .2s; border-left: 3px solid transparent; text-decoration: none }
         .nav-item:hover { color: var(--text); background: rgba(255, 255, 255, .03) }
         .nav-item.active { color: var(--green); background: rgba(0, 230, 118, .06); border-left-color: var(--green) }
-        .nav-item .icon { font-size: 1rem; width: 20px; text-align: center }
+        .nav-item .icon { font-family: 'IBM Plex Mono', monospace; font-size: .68rem; width: 24px; text-align: center; letter-spacing: 1px }
         .sidebar-bottom { margin-top: auto; padding: 1rem 1.5rem; border-top: 1px solid var(--border) }
         .user-pill { display: flex; align-items: center; gap: .75rem }
         .user-avatar { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--green), var(--gold)); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: #000; flex-shrink: 0 }
@@ -197,6 +197,68 @@
             font-weight: 700
         }
 
+        .market-tools {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .market-search {
+            flex: 1 1 320px;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+        }
+
+        .market-search label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .market-search input {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: 0.92rem;
+        }
+
+        .market-search input::placeholder {
+            color: var(--muted);
+        }
+
+        .market-count {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            background: var(--card);
+            padding: 2rem;
+            text-align: center;
+            color: var(--muted);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
         /* MARKET TABLE */
         .market-grid {
             display: grid;
@@ -264,7 +326,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
             flex-shrink: 0;
         }
 
@@ -505,7 +569,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
             position: relative;
             overflow: hidden;
         }
@@ -714,6 +781,16 @@
                 grid-template-columns: 1fr
             }
 
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
+
+            .market-tools {
+                align-items: stretch;
+            }
+
             .stats-bar {
                 grid-template-columns: repeat(3, 1fr)
             }
@@ -758,17 +835,17 @@
             <div class="role-tag" id="sidebarRole">Loading...</div>
         </div>
         <span class="nav-section">Main</span>
-        <a class="nav-item active" href="dashboard.html"><span class="icon">📊</span>Dashboard</a>
-        <a class="nav-item" href="trends.html"><span class="icon">📈</span>Trends</a>
-        <a class="nav-item" href="overview.html"><span class="icon">🏪</span>Market</a>
-        <a class="nav-item" href="scanner.html"><span class="icon">📸</span>AI Scanner</a>
-        <a class="nav-item" href="explore.html"><span class="icon">🖼️</span>Explore</a>
-        <a class="nav-item" href="investment.html"><span class="icon">💰</span>Investment</a>
-        <a class="nav-item" href="scrap-connect.html"><span class="icon">🔗</span>Directory</a>
+        <a class="nav-item active" href="dashboard.html"><span class="icon">DB</span>Dashboard</a>
+        <a class="nav-item" href="trends.html"><span class="icon">TR</span>Trends</a>
+        <a class="nav-item" href="overview.html"><span class="icon">MK</span>Market</a>
+        <a class="nav-item" href="scanner.html"><span class="icon">AI</span>AI Scanner</a>
+        <a class="nav-item" href="explore.html"><span class="icon">EX</span>Explore</a>
+        <a class="nav-item" href="investment.html"><span class="icon">IN</span>Investment</a>
+        <a class="nav-item" href="scrap-connect.html"><span class="icon">DR</span>Directory</a>
         <span class="nav-section">Account</span>
-        <a class="nav-item" href="profile.html"><span class="icon">👤</span>My Profile</a>
-        <a class="nav-item" href="my-listings.html"><span class="icon">📦</span>My Listings</a>
-        <a class="nav-item" href="messages.html"><span class="icon">💬</span>Messages</a>
+        <a class="nav-item" href="profile.html"><span class="icon">ME</span>My Profile</a>
+        <a class="nav-item" href="my-listings.html"><span class="icon">LS</span>My Listings</a>
+        <a class="nav-item" href="messages.html"><span class="icon">MS</span>Messages</a>
         <div class="sidebar-bottom">
             <div class="user-pill">
                 <div class="user-avatar" id="sidebarAvatar">?</div>
@@ -841,21 +918,29 @@
             </div>
         </div>
 
+
+        <div class="market-tools reveal">
+            <div class="market-search">
+                <label for="marketSearch">Search</label>
+                <input id="marketSearch" type="search" placeholder="Search materials, grades, categories, or regions" autocomplete="off" />
+            </div>
+            <div class="market-count" id="marketCount">0 materials</div>
+        </div>
         <!-- FILTER TABS -->
         <div class="filter-tabs reveal" id="matFilter">
             <button class="tab active" onclick="filterMat('all',this)">ALL MATERIALS</button>
-            <button class="tab" onclick="filterMat('metals',this)">⚙️ METALS</button>
-            <button class="tab" onclick="filterMat('plastic',this)">🧴 PLASTIC</button>
-            <button class="tab" onclick="filterMat('paper',this)">📄 PAPER</button>
-            <button class="tab" onclick="filterMat('rubber',this)">🔧 RUBBER</button>
-            <button class="tab" onclick="filterMat('ewaste',this)">💻 E-WASTE</button>
-            <button class="tab" onclick="filterMat('construction',this)">🏗️ CONSTRUCTION</button>
+            <button class="tab" onclick="filterMat('metals',this)">METALS</button>
+            <button class="tab" onclick="filterMat('plastic',this)">PLASTIC</button>
+            <button class="tab" onclick="filterMat('paper',this)">PAPER</button>
+            <button class="tab" onclick="filterMat('rubber',this)">RUBBER</button>
+            <button class="tab" onclick="filterMat('ewaste',this)">E-WASTE</button>
+            <button class="tab" onclick="filterMat('construction',this)">CONSTRUCTION</button>
         </div>
 
         <!-- REGION TOGGLE -->
         <div class="region-bar reveal">
-            <button class="region-btn active" onclick="setRegion('India',this)">🇮🇳 India</button>
-            <button class="region-btn" onclick="setRegion('Global',this)">🌐 Global</button>
+            <button class="region-btn active" onclick="setRegion('India',this)">India</button>
+            <button class="region-btn" onclick="setRegion('Global',this)">Global</button>
             <button class="region-btn" onclick="setRegion('North India',this)">North India</button>
             <button class="region-btn" onclick="setRegion('South India',this)">South India</button>
             <button class="region-btn" onclick="setRegion('West India',this)">West India</button>
@@ -880,7 +965,7 @@
             <!-- TOP BUYERS -->
             <div class="rank-panel">
                 <div class="rank-panel-header">
-                    <div class="rank-panel-title buyers">🏆 TOP BUYERS — INDIA</div>
+                    <div class="rank-panel-title buyers">TOP BUYERS — INDIA</div>
                     <span style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--muted)">by
                         volume</span>
                 </div>
@@ -889,7 +974,7 @@
             <!-- TOP SUPPLIERS -->
             <div class="rank-panel">
                 <div class="rank-panel-header">
-                    <div class="rank-panel-title suppliers">🥇 BEST SUPPLIERS — INDIA</div>
+                    <div class="rank-panel-title suppliers">BEST SUPPLIERS — INDIA</div>
                     <span style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--muted)">by
                         rating</span>
                 </div>
@@ -943,39 +1028,39 @@
         /* ────── DATA ────── */
         const materials = [
             // METALS
-            { id: 'fe-scrap', cat: 'metals', icon: '🔩', color: '#546e7a', name: 'Iron / MS Scrap', grade: 'HMS 1&2', price: 32500, unit: 'per MT', change: +1.8, vol: '2,400 MT', avail: 'High', buyers: 84, spark: [60, 62, 58, 65, 70, 68, 72, 75] },
-            { id: 'ss-scrap', cat: 'metals', icon: '⚙️', color: '#78909c', name: 'Stainless Steel', grade: '304 Grade', price: 87000, unit: 'per MT', change: +2.4, vol: '320 MT', avail: 'Medium', buyers: 31, spark: [70, 72, 74, 71, 76, 78, 80, 82] },
-            { id: 'copper', cat: 'metals', icon: '🟠', color: '#bf5a0d', name: 'Copper Scrap', grade: 'Bare Bright', price: 7200, unit: 'per KG', change: +0.9, vol: '48 MT', avail: 'Low', buyers: 56, spark: [75, 74, 78, 80, 79, 82, 81, 84] },
-            { id: 'aluminium', cat: 'metals', icon: '🪨', color: '#7e8b8c', name: 'Aluminium Scrap', grade: 'Mixed Alloy', price: 145, unit: 'per KG', change: -1.1, vol: '210 MT', avail: 'High', buyers: 42, spark: [80, 78, 75, 73, 70, 68, 66, 65], falling: true },
-            { id: 'tmt', cat: 'metals', icon: '🏗️', color: '#424242', name: 'TMT Bars (Recycled)', grade: 'Fe-500D', price: 52800, unit: 'per MT', change: +3.2, vol: '780 MT', avail: 'High', buyers: 115, spark: [50, 55, 58, 60, 64, 68, 72, 78] },
-            { id: 'brass', cat: 'metals', icon: '🟡', color: '#a0892a', name: 'Brass Scrap', grade: 'Yellow Brass', price: 360, unit: 'per KG', change: +1.5, vol: '32 MT', avail: 'Medium', buyers: 27, spark: [60, 62, 65, 64, 68, 70, 69, 72] },
+            { id: 'fe-scrap', cat: 'metals', icon: 'Fe', color: '#546e7a', name: 'Iron / MS Scrap', grade: 'HMS 1&2', price: 32500, unit: 'per MT', change: +1.8, vol: '2,400 MT', avail: 'High', buyers: 84, spark: [60, 62, 58, 65, 70, 68, 72, 75] },
+            { id: 'ss-scrap', cat: 'metals', icon: 'SS', color: '#78909c', name: 'Stainless Steel', grade: '304 Grade', price: 87000, unit: 'per MT', change: +2.4, vol: '320 MT', avail: 'Medium', buyers: 31, spark: [70, 72, 74, 71, 76, 78, 80, 82] },
+            { id: 'copper', cat: 'metals', icon: 'Cu', color: '#bf5a0d', name: 'Copper Scrap', grade: 'Bare Bright', price: 7200, unit: 'per KG', change: +0.9, vol: '48 MT', avail: 'Low', buyers: 56, spark: [75, 74, 78, 80, 79, 82, 81, 84] },
+            { id: 'aluminium', cat: 'metals', icon: 'Al', color: '#7e8b8c', name: 'Aluminium Scrap', grade: 'Mixed Alloy', price: 145, unit: 'per KG', change: -1.1, vol: '210 MT', avail: 'High', buyers: 42, spark: [80, 78, 75, 73, 70, 68, 66, 65], falling: true },
+            { id: 'tmt', cat: 'metals', icon: 'TMT', color: '#424242', name: 'TMT Bars (Recycled)', grade: 'Fe-500D', price: 52800, unit: 'per MT', change: +3.2, vol: '780 MT', avail: 'High', buyers: 115, spark: [50, 55, 58, 60, 64, 68, 72, 78] },
+            { id: 'brass', cat: 'metals', icon: 'Br', color: '#a0892a', name: 'Brass Scrap', grade: 'Yellow Brass', price: 360, unit: 'per KG', change: +1.5, vol: '32 MT', avail: 'Medium', buyers: 27, spark: [60, 62, 65, 64, 68, 70, 69, 72] },
 
             // PLASTIC
-            { id: 'pet', cat: 'plastic', icon: '🧴', color: '#1565c0', name: 'PET Bottles', grade: 'Clear Grade A', price: 28, unit: 'per KG', change: +0.4, vol: '480 MT', avail: 'High', buyers: 38, spark: [40, 42, 44, 45, 48, 47, 50, 52] },
-            { id: 'hdpe', cat: 'plastic', icon: '🥛', color: '#0277bd', name: 'HDPE Scrap', grade: 'Natural Color', price: 45, unit: 'per KG', change: -0.8, vol: '320 MT', avail: 'Medium', buyers: 29, spark: [55, 52, 50, 48, 46, 45, 44, 43], falling: true },
-            { id: 'pp', cat: 'plastic', icon: '🫙', color: '#00838f', name: 'Polypropylene (PP)', grade: 'Lumps / Regrind', price: 52, unit: 'per KG', change: +1.2, vol: '195 MT', avail: 'Medium', buyers: 22, spark: [42, 44, 48, 50, 52, 53, 55, 56] },
-            { id: 'pvc', cat: 'plastic', icon: '🔵', color: '#283593', name: 'PVC Scrap', grade: 'Rigid Grade', price: 22, unit: 'per KG', change: -1.8, vol: '140 MT', avail: 'High', buyers: 18, spark: [30, 28, 25, 24, 22, 20, 22, 21], falling: true },
+            { id: 'pet', cat: 'plastic', icon: 'PET', color: '#1565c0', name: 'PET Bottles', grade: 'Clear Grade A', price: 28, unit: 'per KG', change: +0.4, vol: '480 MT', avail: 'High', buyers: 38, spark: [40, 42, 44, 45, 48, 47, 50, 52] },
+            { id: 'hdpe', cat: 'plastic', icon: 'HDPE', color: '#0277bd', name: 'HDPE Scrap', grade: 'Natural Color', price: 45, unit: 'per KG', change: -0.8, vol: '320 MT', avail: 'Medium', buyers: 29, spark: [55, 52, 50, 48, 46, 45, 44, 43], falling: true },
+            { id: 'pp', cat: 'plastic', icon: 'PP', color: '#00838f', name: 'Polypropylene (PP)', grade: 'Lumps / Regrind', price: 52, unit: 'per KG', change: +1.2, vol: '195 MT', avail: 'Medium', buyers: 22, spark: [42, 44, 48, 50, 52, 53, 55, 56] },
+            { id: 'pvc', cat: 'plastic', icon: 'PVC', color: '#283593', name: 'PVC Scrap', grade: 'Rigid Grade', price: 22, unit: 'per KG', change: -1.8, vol: '140 MT', avail: 'High', buyers: 18, spark: [30, 28, 25, 24, 22, 20, 22, 21], falling: true },
 
             // PAPER
-            { id: 'occ', cat: 'paper', icon: '📦', color: '#5d4037', name: 'OCC Cardboard', grade: 'Grade 11', price: 12, unit: 'per KG', change: +0.6, vol: '1,200 MT', avail: 'High', buyers: 64, spark: [30, 32, 34, 35, 36, 37, 38, 40] },
-            { id: 'newsprnt', cat: 'paper', icon: '📰', color: '#6d4c41', name: 'Newsprint / ONP', grade: 'Mixed', price: 8, unit: 'per KG', change: -0.3, vol: '640 MT', avail: 'High', buyers: 41, spark: [25, 24, 23, 22, 23, 22, 21, 22], falling: true },
-            { id: 'white-paper', cat: 'paper', icon: '📄', color: '#4e342e', name: 'White Office Paper', grade: 'SOP Grade', price: 18, unit: 'per KG', change: +1.0, vol: '280 MT', avail: 'Medium', buyers: 33, spark: [40, 42, 44, 46, 48, 49, 50, 52] },
+            { id: 'occ', cat: 'paper', icon: 'OCC', color: '#5d4037', name: 'OCC Cardboard', grade: 'Grade 11', price: 12, unit: 'per KG', change: +0.6, vol: '1,200 MT', avail: 'High', buyers: 64, spark: [30, 32, 34, 35, 36, 37, 38, 40] },
+            { id: 'newsprnt', cat: 'paper', icon: 'ONP', color: '#6d4c41', name: 'Newsprint / ONP', grade: 'Mixed', price: 8, unit: 'per KG', change: -0.3, vol: '640 MT', avail: 'High', buyers: 41, spark: [25, 24, 23, 22, 23, 22, 21, 22], falling: true },
+            { id: 'white-paper', cat: 'paper', icon: 'SOP', color: '#4e342e', name: 'White Office Paper', grade: 'SOP Grade', price: 18, unit: 'per KG', change: +1.0, vol: '280 MT', avail: 'Medium', buyers: 33, spark: [40, 42, 44, 46, 48, 49, 50, 52] },
 
             // RUBBER
-            { id: 'tyre', cat: 'rubber', icon: '🚗', color: '#1b1b1b', name: 'Waste Tyres', grade: 'Mixed Sizes', price: 9, unit: 'per KG', change: +2.1, vol: '380 MT', avail: 'High', buyers: 26, spark: [30, 32, 35, 38, 40, 42, 44, 46] },
-            { id: 'industrial-rub', cat: 'rubber', icon: '🔧', color: '#212121', name: 'Industrial Rubber', grade: 'EPDM / NBR', price: 38, unit: 'per KG', change: +0.7, vol: '95 MT', avail: 'Low', buyers: 14, spark: [50, 52, 54, 55, 56, 57, 58, 60] },
-            { id: 'crumb', cat: 'rubber', icon: '🟤', color: '#3e2723', name: 'Crumb Rubber', grade: 'Granulated 0.5mm', price: 52, unit: 'per KG', change: +3.5, vol: '120 MT', avail: 'Medium', buyers: 19, spark: [35, 38, 42, 45, 48, 50, 52, 55] },
+            { id: 'tyre', cat: 'rubber', icon: 'TYRE', color: '#1b1b1b', name: 'Waste Tyres', grade: 'Mixed Sizes', price: 9, unit: 'per KG', change: +2.1, vol: '380 MT', avail: 'High', buyers: 26, spark: [30, 32, 35, 38, 40, 42, 44, 46] },
+            { id: 'industrial-rub', cat: 'rubber', icon: 'RUB', color: '#212121', name: 'Industrial Rubber', grade: 'EPDM / NBR', price: 38, unit: 'per KG', change: +0.7, vol: '95 MT', avail: 'Low', buyers: 14, spark: [50, 52, 54, 55, 56, 57, 58, 60] },
+            { id: 'crumb', cat: 'rubber', icon: 'CR', color: '#3e2723', name: 'Crumb Rubber', grade: 'Granulated 0.5mm', price: 52, unit: 'per KG', change: +3.5, vol: '120 MT', avail: 'Medium', buyers: 19, spark: [35, 38, 42, 45, 48, 50, 52, 55] },
 
             // E-WASTE
-            { id: 'pcb', cat: 'ewaste', icon: '💻', color: '#1a237e', name: 'PCB / Motherboards', grade: 'Grade A', price: 820, unit: 'per KG', change: +4.2, vol: '18 MT', avail: 'Low', buyers: 22, spark: [60, 65, 68, 70, 75, 78, 80, 84] },
-            { id: 'battery', cat: 'ewaste', icon: '🔋', color: '#1b5e20', name: 'Li-Ion Batteries', grade: 'Used Cells', price: 120, unit: 'per KG', change: +2.8, vol: '42 MT', avail: 'Medium', buyers: 31, spark: [55, 58, 60, 62, 65, 68, 70, 72] },
-            { id: 'ewire', cat: 'ewaste', icon: '🔌', color: '#4a148c', name: 'Copper Wire (E-Waste)', grade: 'Insulated', price: 420, unit: 'per KG', change: +1.6, vol: '28 MT', avail: 'Medium', buyers: 38, spark: [60, 62, 65, 66, 68, 70, 72, 74] },
-            { id: 'phone', cat: 'ewaste', icon: '📱', color: '#311b92', name: 'Old Phones / Devices', grade: 'Mixed Lot', price: 280, unit: 'per KG', change: +5.1, vol: '9 MT', avail: 'Low', buyers: 16, spark: [50, 54, 58, 62, 66, 70, 74, 80] },
+            { id: 'pcb', cat: 'ewaste', icon: 'PCB', color: '#1a237e', name: 'PCB / Motherboards', grade: 'Grade A', price: 820, unit: 'per KG', change: +4.2, vol: '18 MT', avail: 'Low', buyers: 22, spark: [60, 65, 68, 70, 75, 78, 80, 84] },
+            { id: 'battery', cat: 'ewaste', icon: 'Li', color: '#1b5e20', name: 'Li-Ion Batteries', grade: 'Used Cells', price: 120, unit: 'per KG', change: +2.8, vol: '42 MT', avail: 'Medium', buyers: 31, spark: [55, 58, 60, 62, 65, 68, 70, 72] },
+            { id: 'ewire', cat: 'ewaste', icon: 'WIRE', color: '#4a148c', name: 'Copper Wire (E-Waste)', grade: 'Insulated', price: 420, unit: 'per KG', change: +1.6, vol: '28 MT', avail: 'Medium', buyers: 38, spark: [60, 62, 65, 66, 68, 70, 72, 74] },
+            { id: 'phone', cat: 'ewaste', icon: 'DEV', color: '#311b92', name: 'Old Phones / Devices', grade: 'Mixed Lot', price: 280, unit: 'per KG', change: +5.1, vol: '9 MT', avail: 'Low', buyers: 16, spark: [50, 54, 58, 62, 66, 70, 74, 80] },
 
             // CONSTRUCTION
-            { id: 'ci-scrap', cat: 'construction', icon: '🏚️', color: '#37474f', name: 'Cast Iron Scrap', grade: 'Clean CI', price: 26000, unit: 'per MT', change: +1.3, vol: '540 MT', avail: 'High', buyers: 45, spark: [55, 57, 58, 60, 62, 64, 65, 66] },
-            { id: 'demo-steel', cat: 'construction', icon: '🔨', color: '#455a64', name: 'Demolition Steel', grade: 'Mixed Lengths', price: 29500, unit: 'per MT', change: -0.6, vol: '420 MT', avail: 'High', buyers: 37, spark: [65, 63, 61, 60, 58, 57, 56, 55], falling: true },
-            { id: 'concrete', cat: 'construction', icon: '🧱', color: '#616161', name: 'Concrete Aggregate', grade: 'Crushed 20mm', price: 850, unit: 'per MT', change: +0.2, vol: '2,100 MT', avail: 'High', buyers: 72, spark: [40, 41, 42, 42, 43, 44, 44, 45] },
+            { id: 'ci-scrap', cat: 'construction', icon: 'CI', color: '#37474f', name: 'Cast Iron Scrap', grade: 'Clean CI', price: 26000, unit: 'per MT', change: +1.3, vol: '540 MT', avail: 'High', buyers: 45, spark: [55, 57, 58, 60, 62, 64, 65, 66] },
+            { id: 'demo-steel', cat: 'construction', icon: 'DST', color: '#455a64', name: 'Demolition Steel', grade: 'Mixed Lengths', price: 29500, unit: 'per MT', change: -0.6, vol: '420 MT', avail: 'High', buyers: 37, spark: [65, 63, 61, 60, 58, 57, 56, 55], falling: true },
+            { id: 'concrete', cat: 'construction', icon: 'CON', color: '#616161', name: 'Concrete Aggregate', grade: 'Crushed 20mm', price: 850, unit: 'per MT', change: +0.2, vol: '2,100 MT', avail: 'High', buyers: 72, spark: [40, 41, 42, 42, 43, 44, 44, 45] },
         ];
 
         const buyers = [
@@ -989,33 +1074,51 @@
         ];
 
         const suppliers = [
-            { rank: 1, name: 'SteelKraft Scrap Pvt', location: 'Rajkot, Gujarat', vol: '⭐ 4.95 / 5.0', type: 'sell' },
-            { rank: 2, name: 'BharatMetal Dealers', location: 'Jaipur, Rajasthan', vol: '⭐ 4.92 / 5.0', type: 'sell' },
-            { rank: 3, name: 'GreenScrap India', location: 'Pune, Maharashtra', vol: '⭐ 4.88 / 5.0', type: 'sell' },
-            { rank: 4, name: 'EcoPlast Suppliers', location: 'Surat, Gujarat', vol: '⭐ 4.85 / 5.0', type: 'sell' },
-            { rank: 5, name: 'Northern Wire Scrap', location: 'Ludhiana, Punjab', vol: '⭐ 4.82 / 5.0', type: 'export' },
-            { rank: 6, name: 'Chennai Metal Hub', location: 'Chennai, Tamil Nadu', vol: '⭐ 4.79 / 5.0', type: 'sell' },
-            { rank: 7, name: 'Kolkata Paper Mart', location: 'Kolkata, WB', vol: '⭐ 4.76 / 5.0', type: 'sell' },
+            { rank: 1, name: 'SteelKraft Scrap Pvt', location: 'Rajkot, Gujarat', vol: '4.95 / 5.0', type: 'sell' },
+            { rank: 2, name: 'BharatMetal Dealers', location: 'Jaipur, Rajasthan', vol: '4.92 / 5.0', type: 'sell' },
+            { rank: 3, name: 'GreenScrap India', location: 'Pune, Maharashtra', vol: '4.88 / 5.0', type: 'sell' },
+            { rank: 4, name: 'EcoPlast Suppliers', location: 'Surat, Gujarat', vol: '4.85 / 5.0', type: 'sell' },
+            { rank: 5, name: 'Northern Wire Scrap', location: 'Ludhiana, Punjab', vol: '4.82 / 5.0', type: 'export' },
+            { rank: 6, name: 'Chennai Metal Hub', location: 'Chennai, Tamil Nadu', vol: '4.79 / 5.0', type: 'sell' },
+            { rank: 7, name: 'Kolkata Paper Mart', location: 'Kolkata, WB', vol: '4.76 / 5.0', type: 'sell' },
         ];
 
         const promos = [
-            { company: 'Tata Steel Recycling Pvt Ltd', title: 'New Batch — TMT Fe-500D @ ₹52,800/MT', desc: 'Fresh rolling stock available. Min order 50 MT. Free logistics within 300 km for orders above 200 MT. ISO certified.', price: '₹52,800/MT', tag: 'new', color: '#1a237e', icon: '🏗️' },
-            { company: 'EcoPlas India Ltd', title: 'Launch: Food-Grade Recycled PET Pellets', desc: 'Introducing our new food-safe PET pellets from 100% recycled clear bottles. BIS approved. Available in 25 KG bags.', price: '₹68/KG', tag: 'launch', color: '#006064', icon: '🧴' },
-            { company: 'Global Copper Exchange', title: 'Bulk Copper Wire — Export Quality', desc: 'Ready stock of 18 MT bare bright copper wire. Export documentation ready. Best rates for Q1 bulk bookings.', price: '₹7,050/KG', tag: 'deal', color: '#bf360c', icon: '🟠' },
-            { company: 'BioRubber Innovations', title: 'Crumb Rubber — New Processing Plant Online', desc: 'Expanded capacity! Now processing 500 MT/month. Fine crumb 0.5mm and coarse 2mm available. Supply 48 hours anywhere in India.', price: '₹50/KG', tag: 'launch', color: '#1b5e20', icon: '🔧' },
-            { company: 'EcoChip Recyclers', title: 'PCB / E-Waste Collection Drive — All India', desc: 'Launching pan-India e-waste pickup. Corporate clients preferred. Volume discounts above 500 KG. Certified destruction certificate provided.', price: '₹800/KG', tag: 'new', color: '#4a148c', icon: '💻' },
-            { company: 'BuildMetal Corp', title: 'Export Offer: HMS 1&2 Iron Scrap to UAE/Vietnam', desc: '260 MT HMS scrap ready for export. Loading port: JNPT. Rates as per LME. LC/TT accepted. Delivery 12-14 days.', price: '₹31,200/MT', tag: 'export', color: '#37474f', icon: '🔩' },
+            { company: 'Tata Steel Recycling Pvt Ltd', title: 'New Batch — TMT Fe-500D @ ₹52,800/MT', desc: 'Fresh rolling stock available. Min order 50 MT. Free logistics within 300 km for orders above 200 MT. ISO certified.', price: '₹52,800/MT', tag: 'new', color: '#1a237e', icon: 'TMT' },
+            { company: 'EcoPlas India Ltd', title: 'Launch: Food-Grade Recycled PET Pellets', desc: 'Introducing our new food-safe PET pellets from 100% recycled clear bottles. BIS approved. Available in 25 KG bags.', price: '₹68/KG', tag: 'launch', color: '#006064', icon: 'PET' },
+            { company: 'Global Copper Exchange', title: 'Bulk Copper Wire — Export Quality', desc: 'Ready stock of 18 MT bare bright copper wire. Export documentation ready. Best rates for Q1 bulk bookings.', price: '₹7,050/KG', tag: 'deal', color: '#bf360c', icon: 'Cu' },
+            { company: 'BioRubber Innovations', title: 'Crumb Rubber — New Processing Plant Online', desc: 'Expanded capacity! Now processing 500 MT/month. Fine crumb 0.5mm and coarse 2mm available. Supply 48 hours anywhere in India.', price: '₹50/KG', tag: 'launch', color: '#1b5e20', icon: 'RUB' },
+            { company: 'EcoChip Recyclers', title: 'PCB / E-Waste Collection Drive — All India', desc: 'Launching pan-India e-waste pickup. Corporate clients preferred. Volume discounts above 500 KG. Certified destruction certificate provided.', price: '₹800/KG', tag: 'new', color: '#4a148c', icon: 'PCB' },
+            { company: 'BuildMetal Corp', title: 'Export Offer: HMS 1&2 Iron Scrap to UAE/Vietnam', desc: '260 MT HMS scrap ready for export. Loading port: JNPT. Rates as per LME. LC/TT accepted. Delivery 12-14 days.', price: '₹31,200/MT', tag: 'export', color: '#37474f', icon: 'Fe' },
         ];
 
         /* ────── RENDER ────── */
         let currentCat = 'all';
         let currentRegion = 'India';
+        let currentSearch = '';
 
         function sparkColor(m) { return m.falling ? '#ff3d57' : '#00e676' }
 
+        function getFilteredMaterials() {
+            const term = currentSearch.trim().toLowerCase();
+            return materials.filter(m => {
+                const matchesCategory = currentCat === 'all' || m.cat === currentCat;
+                if (!matchesCategory) return false;
+                if (!term) return true;
+                const searchText = `${m.name} ${m.grade} ${m.cat} ${m.unit} ${currentRegion}`.toLowerCase();
+                return searchText.includes(term);
+            });
+        }
+
         function renderMarket() {
             const grid = document.getElementById('marketGrid');
-            const filtered = currentCat === 'all' ? materials : materials.filter(m => m.cat === currentCat);
+            const filtered = getFilteredMaterials();
+            const count = document.getElementById('marketCount');
+            if (count) count.textContent = `${filtered.length} material${filtered.length === 1 ? '' : 's'}`;
+            if (!filtered.length) {
+                grid.innerHTML = '<div class="empty-state">No matching materials found</div>';
+                return;
+            }
             grid.innerHTML = filtered.map(m => `
     <div class="mcard${m.falling ? ' falling' : ''}" data-cat="${m.cat}">
       <div class="mcard-top">
@@ -1046,8 +1149,8 @@
             const bl = document.getElementById('buyersList');
             bl.innerHTML = buyers.map(b => `
     <div class="rank-row">
-      <div class="rank-num ${b.rank <= 3 ? 'top' : ''}">${b.rank <= 3 ? ['🥇', '🥈', '🥉'][b.rank - 1] : b.rank}</div>
-      <div class="rank-info"><div class="name">${b.name}</div><div class="location">📍 ${b.location}</div></div>
+      <div class="rank-num ${b.rank <= 3 ? 'top' : ''}">${b.rank <= 3 ? b.rank : b.rank}</div>
+      <div class="rank-info"><div class="name">${b.name}</div><div class="location">${b.location}</div></div>
       <div class="rank-vol">${b.vol}</div>
       <div class="rank-badge ${b.type === 'export' ? 'badge-export' : 'badge-buy'}">${b.type.toUpperCase()}</div>
     </div>
@@ -1056,8 +1159,8 @@
             const sl = document.getElementById('suppliersList');
             sl.innerHTML = suppliers.map(s => `
     <div class="rank-row">
-      <div class="rank-num ${s.rank <= 3 ? 'top' : ''}">${s.rank <= 3 ? ['🥇', '🥈', '🥉'][s.rank - 1] : s.rank}</div>
-      <div class="rank-info"><div class="name">${s.name}</div><div class="location">📍 ${s.location}</div></div>
+      <div class="rank-num ${s.rank <= 3 ? 'top' : ''}">${s.rank <= 3 ? s.rank : s.rank}</div>
+      <div class="rank-info"><div class="name">${s.name}</div><div class="location">${s.location}</div></div>
       <div class="rank-vol">${s.vol}</div>
       <div class="rank-badge badge-sell">SELL</div>
     </div>
@@ -1065,7 +1168,7 @@
         }
 
         const tagClass = { new: 'tag-new', launch: 'tag-launch', deal: 'tag-deal', export: 'tag-export' };
-        const tagLabel = { new: 'NEW STOCK', launch: '🚀 LAUNCH', deal: '🔥 HOT DEAL', export: 'EXPORT READY' };
+        const tagLabel = { new: 'NEW STOCK', launch: 'LAUNCH', deal: 'HOT DEAL', export: 'EXPORT READY' };
 
         function renderPromos() {
             const grid = document.getElementById('promoGrid');
@@ -1091,7 +1194,7 @@
             btn.textContent = 'CONNECTING...';
             btn.style.opacity = '0.7';
             setTimeout(() => {
-                btn.textContent = '✓ REQUEST SENT';
+                btn.textContent = 'REQUEST SENT';
                 btn.style.background = 'var(--green)';
                 btn.style.color = 'var(--bg)';
                 setTimeout(() => {
@@ -1106,9 +1209,10 @@
 
         /* ────── TICKER ────── */
         function buildTicker() {
-            const items = materials.map(m => `<span class="${m.falling ? 'dn' : 'up'}">${m.icon} ${m.name}: ₹${m.price.toLocaleString('en-IN')}/${m.unit.split(' ').pop()} (${m.change > 0 ? '+' : ''}${m.change}%)</span>`).join('');
+            const tickerMaterials = getFilteredMaterials();
+            const items = tickerMaterials.map(m => `<span class="${m.falling ? 'dn' : 'up'}">${m.name}: ₹${m.price.toLocaleString('en-IN')}/${m.unit.split(' ').pop()} (${m.change > 0 ? '+' : ''}${m.change}%)</span>`).join('');
             const t = document.getElementById('ticker');
-            t.innerHTML = items + items;
+            t.innerHTML = items ? items + items : '<span>No matching market data</span>';
         }
 
         /* ────── FILTERS ────── */
@@ -1117,6 +1221,7 @@
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
             btn.classList.add('active');
             renderMarket();
+            buildTicker();
         }
 
         function setRegion(r, btn) {
@@ -1158,6 +1263,15 @@
 
         document.getElementById('update-time').textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 
+
+        const marketSearch = document.getElementById('marketSearch');
+        if (marketSearch) {
+            marketSearch.addEventListener('input', e => {
+                currentSearch = e.target.value;
+                renderMarket();
+                buildTicker();
+            });
+        }
         /* Auto-refresh every 30s */
         setInterval(refreshPrices, 30000);
 
